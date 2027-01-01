@@ -20,7 +20,8 @@ interface BallotReviewProps {
 interface Vote {
   id: string;
   round_id: string;
-  candidate_id: string;
+  /** `null` en una papeleta en blanco: `cast_ballot` guarda una sola fila sin candidato. */
+  candidate_id: string | null;
   device_hash: string;
   vote_hash: string | null;
   round_number: number;
@@ -41,6 +42,13 @@ interface Vote {
 
 const normalizeCandidate = (candidate: Vote["candidate"]) =>
   Array.isArray(candidate) ? candidate[0] : candidate;
+
+/** Qué se lee en la papeleta: el nombre, «Voto en blanco» o, si el candidato ya no está, el principio de su id. */
+const voteLabel = (vote: Vote) => {
+  const candidate = normalizeCandidate(vote.candidate);
+  if (candidate) return `${candidate.name} ${formatSurname(candidate.surname)}`;
+  return vote.candidate_id?.slice(0, 8) ?? "Voto en blanco";
+};
 
 type Round = Pick<RoundRow, 'id' | 'title' | 'current_round_number'>;
 
@@ -299,9 +307,7 @@ export function BallotReview({ lockedRoundId, showHeader = true }: BallotReviewP
                             variant={v.is_invalidated ? "destructive" : "secondary"}
                             className="text-xs"
                           >
-                            {normalizeCandidate(v.candidate)
-                              ? `${normalizeCandidate(v.candidate)!.name} ${formatSurname(normalizeCandidate(v.candidate)!.surname)}`
-                              : v.candidate_id.slice(0, 8)}
+                            {voteLabel(v)}
                             {v.is_invalidated && " ✗"}
                           </Badge>
                         ))}
@@ -426,9 +432,7 @@ export function BallotReview({ lockedRoundId, showHeader = true }: BallotReviewP
               <div key={v.id} className="flex items-center justify-between rounded-xl border border-outline-variant/45 bg-surface-container-low px-3 py-3 dark:border-outline-variant/60 dark:bg-surface-container">
                 <div>
                   <p className="font-medium">
-                    {normalizeCandidate(v.candidate)
-                      ? `${normalizeCandidate(v.candidate)!.name} ${formatSurname(normalizeCandidate(v.candidate)!.surname)}`
-                      : v.candidate_id}
+                    {voteLabel(v)}
                   </p>
                   {normalizeCandidate(v.candidate)?.location && (
                     <p className="text-xs text-muted-foreground">📍 {normalizeCandidate(v.candidate)!.location}</p>

@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { flushSync } from 'react-dom';
 import { supabase } from '@/lib/supabase';
 import { generateDeviceHash, generateBrowserInstanceId, hasVotedLocally, markAsVoted } from '@/lib/device';

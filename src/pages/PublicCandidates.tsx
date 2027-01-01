@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
 import { supabase } from "@/lib/supabase";
 import { CandidateListCard } from "@/components/voting/CandidateListCard";
 import { CandidateDetailModal } from "@/components/voting/CandidateDetailModal";
@@ -119,7 +119,8 @@ export function PublicCandidates() {
           .select("id, name, surname, location, group_name, age, description, image_url, order_index, asamblea_movimiento_es, asamblea_responsabilidad, crm_relationship_types")
           .eq("round_id", roundData.id)
           .order("order_index");
-        setCandidates(candidateData || []);
+        // Solo las columnas que se pintan en esta página pública.
+        setCandidates((candidateData || []) as CandidateRow[]);
       } catch {
         setNotFound(true);
       } finally {

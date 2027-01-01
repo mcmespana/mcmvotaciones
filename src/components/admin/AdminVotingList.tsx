@@ -1,7 +1,7 @@
 ﻿import { useCallback, useEffect, useMemo, useRef, useState, useId } from "react";
 import { Users, Image } from "lucide-react";
 import { errorLog } from "@/lib/logger";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { supabase } from "@/lib/supabase";
 import { generateAccessCode } from "@/lib/accessCode";
 import { useToast } from "@/hooks/use-toast";

@@ -230,7 +230,8 @@ async function processPhotosInChunks(
       const photoRes = await fetchPhotoBytes(crm_id, session);
       if (photoRes.status !== 'success') {
         details[crm_id] = photoRes.reason;
-        photoRes.status === 'skipped' ? skipped++ : failed++;
+        if (photoRes.status === 'skipped') skipped++;
+        else failed++;
         return;
       }
 

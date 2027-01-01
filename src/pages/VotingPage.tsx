@@ -70,6 +70,10 @@ export function VotingPage() {
     voting_type_name: null,
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
+    is_archived: false,
+    archived_at: null,
+    show_ballot_animation: false,
+    ballot_animation_started_at: null,
   } : null);
 
   const activeRound = previewMode === 'ticket' ? previewRound : activeRoundFromHook;

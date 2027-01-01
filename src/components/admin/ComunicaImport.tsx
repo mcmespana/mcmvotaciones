@@ -1,6 +1,6 @@
 import { errorLog } from '@/lib/logger';
 import { useState, useEffect, useMemo } from 'react';
-import { useSearchParams, useNavigate } from 'react-router-dom';
+import { useSearchParams, useNavigate } from 'react-router';
 import { supabase } from '@/lib/supabase';
 import { fetchAllCRMContacts, fetchCRMPhotos, groupByLocation, CRMContact, CRMContactGroup } from '@/lib/sinergiaCRM';
 

@@ -40,14 +40,14 @@ function FullscreenPreview({ children, onClose }: { children: React.ReactNode; o
 }
 
 const MOCK_BALLOTS = [
-  { voteCode: "VT-AC4E-792B", roundNumber: 1, votes: ["Encarna Herrera", "Pilar Díaz", "Teresa Pérez"], isBlank: false },
-  { voteCode: "VT-B3F1-881A", roundNumber: 1, votes: ["Carmen Rodríguez", "Ana García López", "Lucía Jiménez"], isBlank: false },
-  { voteCode: "VT-C7D2-993E", roundNumber: 1, votes: ["María Sánchez Torres", "Pilar Díaz", "Encarna Herrera"], isBlank: false },
-  { voteCode: "VT-D5E6-774F", roundNumber: 1, votes: [], isBlank: true },
-  { voteCode: "VT-E1A9-556B", roundNumber: 1, votes: ["Ana García López", "Teresa Pérez", "Carmen Rodríguez"], isBlank: false },
-  { voteCode: "VT-F2B8-447C", roundNumber: 1, votes: ["Pilar Díaz", "María Sánchez Torres", "Lucía Jiménez"], isBlank: false },
-  { voteCode: "VT-G4C3-338D", roundNumber: 1, votes: ["Encarna Herrera", "Ana García López", "Teresa Pérez"], isBlank: false },
-  { voteCode: "VT-H6D4-229E", roundNumber: 1, votes: ["Carmen Rodríguez", "Pilar Díaz", "María Sánchez Torres"], isBlank: false },
+  { voteCode: "VT-AC4E-792B", roundNumber: 1, timestamp: "2026-01-01T10:00:00Z", votes: ["Encarna Herrera", "Pilar Díaz", "Teresa Pérez"], isBlank: false },
+  { voteCode: "VT-B3F1-881A", roundNumber: 1, timestamp: "2026-01-01T10:00:00Z", votes: ["Carmen Rodríguez", "Ana García López", "Lucía Jiménez"], isBlank: false },
+  { voteCode: "VT-C7D2-993E", roundNumber: 1, timestamp: "2026-01-01T10:00:00Z", votes: ["María Sánchez Torres", "Pilar Díaz", "Encarna Herrera"], isBlank: false },
+  { voteCode: "VT-D5E6-774F", roundNumber: 1, timestamp: "2026-01-01T10:00:00Z", votes: [], isBlank: true },
+  { voteCode: "VT-E1A9-556B", roundNumber: 1, timestamp: "2026-01-01T10:00:00Z", votes: ["Ana García López", "Teresa Pérez", "Carmen Rodríguez"], isBlank: false },
+  { voteCode: "VT-F2B8-447C", roundNumber: 1, timestamp: "2026-01-01T10:00:00Z", votes: ["Pilar Díaz", "María Sánchez Torres", "Lucía Jiménez"], isBlank: false },
+  { voteCode: "VT-G4C3-338D", roundNumber: 1, timestamp: "2026-01-01T10:00:00Z", votes: ["Encarna Herrera", "Ana García López", "Teresa Pérez"], isBlank: false },
+  { voteCode: "VT-H6D4-229E", roundNumber: 1, timestamp: "2026-01-01T10:00:00Z", votes: ["Carmen Rodríguez", "Pilar Díaz", "María Sánchez Torres"], isBlank: false },
 ];
 
 export function TestKitchen() {

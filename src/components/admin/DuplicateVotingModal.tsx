@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Copy } from "lucide-react";
 import { computeDuplicateName, fetchRoundTitles, duplicateRound } from "@/lib/duplicateRound";
 import { useToast } from "@/hooks/use-toast";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 export interface DuplicateSource {
   id: string;

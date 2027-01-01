@@ -57,7 +57,8 @@ export interface CandidateRow {
 export interface VoteRow {
   id: string;
   round_id: string;
-  candidate_id: string;
+  /** `null` en un voto en blanco. */
+  candidate_id: string | null;
   seat_id: string | null;
   device_hash: string;
   user_agent: string | null;
