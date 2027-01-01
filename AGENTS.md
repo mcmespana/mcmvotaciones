@@ -3,7 +3,7 @@
 ## Project Structure & Module Organization
 - Source lives in `src/`: `components/` (feature/UI components; shadcn under `components/ui`), `pages/` (route views), `hooks/`, and `lib/`.
 - Entrypoints: `index.html`, `src/main.tsx`, and `src/App.tsx`. Static assets are in `public/`.
-- Routing is defined in `src/App.tsx` (`react-router-dom`). Add new routes above the catch‑all `*` route.
+- Routing is defined in `src/App.tsx` (`react-router`). Add new routes above the catch‑all `*` route.
 - Path alias: `@` → `src` (see `tsconfig.json` and `vite.config.ts`). Example: `import { Button } from "@/components/ui/button"`.
 
 ## Build, Test, and Development Commands

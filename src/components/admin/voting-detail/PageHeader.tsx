@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowUpRight, BarChart2, Check, Copy, CopyPlus, Download, FastForward, Moon, Play, Settings2, StepForward, Sun } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { TeamChip } from "@/components/admin/TeamChip";
 import { WORKFLOW_STEPS } from "@/hooks/useRoundWorkflow";
 import type { RoundDetail } from "./hooks/useRoundDetail";

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useAutoAnimate } from "@formkit/auto-animate/react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router";
 import { useTheme } from "next-themes";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, Download, XCircle } from "lucide-react";

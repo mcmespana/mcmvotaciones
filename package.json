@@ -43,7 +43,7 @@
     "react-hook-form": "^7.95.0",
     "react-is": "^19.3.1",
     "react-resizable-panels": "^2.1.9",
-    "react-router-dom": "^6.30.6",
+    "react-router": "^8.5.5",
     "recharts": "^3.11.3",
     "sonner": "^1.7.4",
     "tailwind-merge": "^3.7.3",

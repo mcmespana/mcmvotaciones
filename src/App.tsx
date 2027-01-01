@@ -5,7 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router";
 import { ThemeProvider } from "next-themes";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { AccessibilityProvider } from "@/contexts/AccessibilityContext";
@@ -56,7 +56,9 @@ const App = () => (
             <div className="pointer-events-none absolute left-1/3 top-1/4 -z-10 h-64 w-64 rounded-full bg-primary-container/14 blur-3xl" />
             <Toaster />
             <Sonner />
-            <BrowserRouter>
+            {/* Sin transiciones: al entrar en una sección que aún se está
+                descargando se ve el spinner, no la pantalla anterior congelada. */}
+            <BrowserRouter useTransitions={false}>
               <AppRoutes />
             </BrowserRouter>
           </div>
