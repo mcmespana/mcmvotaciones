@@ -10,6 +10,9 @@ export default defineConfig(({ mode }) => ({
     port: 8080,
   },
   build: {
+    // Vite 8 sube el mínimo a Safari 16.4 / Chrome 111. La gente vota desde su
+    // móvil en la asamblea, así que se mantienen los navegadores de antes.
+    target: ["es2020", "edge88", "firefox78", "chrome87", "safari14"],
     cssMinify: "lightningcss",
   },
   plugins: [
@@ -19,7 +22,7 @@ export default defineConfig(({ mode }) => ({
   ].filter(Boolean),
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
 }));
