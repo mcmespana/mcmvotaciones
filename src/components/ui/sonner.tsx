@@ -22,8 +22,11 @@ const Toaster = ({ ...props }: ToasterProps) => {
           borderRadius: "var(--avd-radius-lg)",
           boxShadow: "var(--avd-shadow-lg)",
         },
+        // Sonner 2 pinta la descripción en gris y el botón de cancelar en claro; así se ven como con la 1.
+        actionButtonStyle: { fontWeight: 400 },
+        cancelButtonStyle: { background: "var(--normal-text)", color: "var(--normal-bg)", fontWeight: 400 },
         classNames: {
-          description: "group-[.toast]:opacity-70",
+          description: "text-inherit! group-[.toast]:opacity-70",
           actionButton: "group-[.toast]:bg-[var(--avd-brand-500)] group-[.toast]:text-white",
           cancelButton: "group-[.toast]:bg-[var(--avd-bg-sunken)] group-[.toast]:text-[var(--avd-fg-muted)]",
         },
