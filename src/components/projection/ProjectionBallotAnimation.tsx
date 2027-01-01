@@ -334,8 +334,8 @@ export function ProjectionBallotAnimation({
               </motion.div>
             )}
 
-            {/* Done state */}
-            {done && (
+            {/* Done state. Con cero papeletas es que aún están llegando: nada que celebrar. */}
+            {done && shuffled.length > 0 && (
               <motion.div
                 key="done"
                 className="ballot-anim-done"
