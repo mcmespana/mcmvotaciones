@@ -43,7 +43,7 @@ function buildSaltHex(): string {
   return `${Date.now().toString(16)}${Math.random().toString(16).slice(2, 18)}`;
 }
 
-async function digestPayload(data: Uint8Array, rawPayload: string): Promise<string> {
+async function digestPayload(data: Uint8Array<ArrayBuffer>, rawPayload: string): Promise<string> {
   if (
     typeof crypto !== "undefined" &&
     crypto.subtle &&

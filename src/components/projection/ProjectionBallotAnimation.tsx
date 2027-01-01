@@ -3,6 +3,7 @@ import confetti from "canvas-confetti";
 import { resolveVoteColors } from "@/lib/voteColors";
 import { AnimatePresence, motion } from "framer-motion";
 import type { BallotSummary } from "@/hooks/useProjectionData";
+import { getRoundTeamLabel } from "@/lib/candidateFormat";
 import { PChip } from "./_shared";
 import "./projection.css";
 
@@ -256,9 +257,9 @@ export function ProjectionBallotAnimation({
           Revisión de papeletas
         </h1>
         <div className="proj-header-meta">
-          <PChip color="blue">Ronda {roundNumber}</PChip>
-          <PChip color="emerald">{team}</PChip>
-          <PChip color="muted">{roundTitle}</PChip>
+          <PChip kind="blue" label={`Ronda ${roundNumber}`} />
+          <PChip kind="emerald" label={getRoundTeamLabel(team)} />
+          <PChip kind="muted" label={roundTitle} />
         </div>
       </header>
 
