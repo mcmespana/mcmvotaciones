@@ -48,7 +48,6 @@ Di en una línea cuál vas a usar y por qué.
 | una animación va a tirones, sobra o se rompe al pulsar rápido | `improve-animations` (`performance`, `remove` o `interrupt`) |
 | algo salta al cargar o al actualizarse | `fix-layout-shift`, solo en ese punto |
 | va bien en el ordenador y mal en el móvil | `mobile-native` |
-| el trabajo es con toasts (Sonner) | `ask-sonner` |
 | te describo un efecto que no sé nombrar | `animation-vocabulary` |
 | pido algo **nuevo y grande**: una pantalla o un flujo sin patrón en esta app, en `design.md` §4 ni en las otras apps MCM | `ui-research`, **antes** de diseñar |
 
