@@ -85,3 +85,5 @@ Before proposing drops, run:
 - `information_schema.columns` per table + grep column names in source.
 Document findings in `docs/db/SCHEMA_AUDIT_YYYY-MM-DD.md` with KEEP/REMOVE + rationale. Only after human approval write the drop migration.
 
+## Design & animation skills
+Which one to use, when, and when to ask first: see "Skills de diseño y animación" in [`CLAUDE.md`](CLAUDE.md).
