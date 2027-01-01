@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo, memo } from "react";
 import type { RoundRow, RoundResultRow } from "@/types/db";
 import { formatSurname } from "@/lib/candidateFormat";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -101,7 +101,8 @@ function ChartData({ headers, rows }: { headers: string[]; rows: (string | numbe
   );
 }
 
-export function ResultsAnalytics({ lockedRoundId }: ResultsAnalyticsProps) {
+/** Con `memo`: la página que lo contiene se repinta cada segundo y el gráfico reiniciaba su animación. */
+export const ResultsAnalytics = memo(function ResultsAnalytics({ lockedRoundId }: ResultsAnalyticsProps) {
   const { toast } = useToast();
   const isMobile = useIsMobile();
   const chartHeight = isMobile ? 250 : 350;
@@ -177,24 +178,24 @@ export function ResultsAnalytics({ lockedRoundId }: ResultsAnalyticsProps) {
     setSelectedRoundNum((prev) => Math.min(maxRoundNumber, prev + 1));
   };
 
-  // Chart data
-  const barData = results.map((r) => ({
+  // Chart data. Memorizados: recharts reinicia la animación si le llega otro array.
+  const barData = useMemo(() => results.map((r) => ({
     name: normalizeCandidate(r.candidate)
       ? `${normalizeCandidate(r.candidate)!.name} ${formatSurname(normalizeCandidate(r.candidate)!.surname)}`
       : "?",
     votos: r.vote_count,
     porcentaje: r.percentage,
     selected: normalizeCandidate(r.candidate)?.is_selected || false,
-  }));
+  })), [results]);
 
-  const pieData = results
+  const pieData = useMemo(() => results
     .filter((r) => r.vote_count > 0)
     .map((r) => ({
       name: normalizeCandidate(r.candidate)
         ? `${normalizeCandidate(r.candidate)!.name} ${formatSurname(normalizeCandidate(r.candidate)!.surname)}`
         : "?",
       value: r.vote_count,
-    }));
+    })), [results]);
 
   // Summary stats
   const totalVotes = results.reduce((sum, r) => sum + r.vote_count, 0);
@@ -470,4 +471,4 @@ export function ResultsAnalytics({ lockedRoundId }: ResultsAnalyticsProps) {
       </Card>
     </div>
   );
-}
+});
